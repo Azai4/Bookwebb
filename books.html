@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMPULSAR Bookstore - Our Books</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+    <style>
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 4rem 0;
+        }
+
+        .book-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .book-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .book-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .book-info {
+            padding: 1.5rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .book-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            min-height: 2.5rem;
+            color: var(--primary-color);
+        }
+
+        .author-name {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+            font-style: italic;
+        }
+
+        .book-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-clamp: 3;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-align: left;
+        }
+
+        .book-price {
+            color: var(--secondary-color);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Carousel Styling */
+        .spotlight-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            overflow: hidden;
+        }
+
+        .spotlight-carousel {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+            height: 450px;
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            opacity: 0;
+            transition: all 1s ease-in-out;
+            transform: translateX(50px);
+            pointer-events: none;
+        }
+
+        .carousel-item.active {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: auto;
+        }
+
+        .carousel-img {
+            flex: 0 0 300px;
+            height: 400px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            object-fit: cover;
+        }
+
+        .carousel-content {
+            flex: 1;
+            text-align: left;
+        }
+
+        .carousel-content h2 {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 1rem;
+                height: auto;
+            }
+
+            .carousel-content {
+                text-align: center;
+            }
+
+            .carousel-img {
+                flex: 0 0 200px;
+                height: 250px;
+            }
+
+            .carousel-content h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100%;
+            background: white;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+            z-index: 3000;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            padding: 2rem;
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 2999;
+            display: none;
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+        }
+
+        .sidebar-links {
+            list-style: none;
+        }
+
+        .sidebar-links li {
+            margin-bottom: 1.5rem;
+        }
+
+        .sidebar-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 1.2rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: color 0.3s;
+        }
+
+        .sidebar-links a:hover {
+            color: var(--primary-color);
+        }
+
+        #sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: white;
+            color: var(--primary-color);
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        #sidebar-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 4000;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: zoomIn 0.3s ease-out;
+            color: var(--text-dark);
+        }
+
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-light);
+        }
+
+        /* Floating Checkout Logo */
+        .floating-checkout {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            z-index: 2000;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-checkout:hover {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .floating-checkout .badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: #ef4444;
+            color: white;
+            padding: 0.2rem 0.5rem;
+            border-radius: 50%;
+            font-size: 0.75rem;
+            border: 2px solid white;
+        }
+
+        @media (max-width: 768px) {
+            .floating-checkout {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                top: 80px;
+                /* Below the sticky navbar */
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar Toggle -->
+    <button id="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar -->
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+    <div id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <a href="Home.html" class="logo">
+                <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+            </a>
+            <i class="fas fa-times" id="close-sidebar" style="cursor: pointer; font-size: 1.5rem;"></i>
+        </div>
+        <ul class="sidebar-links">
+            <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="index.html#contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+            <li><a href="#" id="request-book-btn"><i class="fas fa-book-medical"></i> Request Book</a></li>
+        </ul>
+    </div>
+
+    <!-- Request Book Modal -->
+    <div id="request-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">Request a Book</h2>
+            <p style="color: var(--text-light); margin-bottom: 2rem;">Can't find what you're looking for? Let us know!
+            </p>
+            <form id="request-form">
+                <input type="text" id="req-book-title" placeholder="Book Title" required
+                    style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="text" id="req-author" placeholder="Author Name (Optional)"
+                    style="width: 100%; padding: 0.8rem; margin-bottom: 1rem; border: 1px solid #ddd; border-radius: 8px;">
+                <input type="email" id="req-email" placeholder="Your Email Address" required
+                    style="width: 100%; padding: 0.8rem; margin-bottom: 1.5rem; border: 1px solid #ddd; border-radius: 8px;">
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+            </form>
+            <div id="request-success-msg" style="display: none; text-align: center; padding: 2rem 0;">
+                <i class="fas fa-check-circle"
+                    style="font-size: 3rem; color: #10b981; margin-bottom: 1rem; display: block;"></i>
+                <h2 style="color: var(--primary-color); margin-bottom: 0.5rem;">Request Submitted!</h2>
+                <p style="color: var(--text-light); font-size: 1.1rem; line-height: 1.6;">Your request has been
+                    submitted! We'll email you when available. Thank you.</p>
+                <p style="color: var(--text-light); margin-top: 1rem; font-size: 0.9rem;">Redirecting to Home...</p>
+            </div>
+        </div>
+    </div>
+    <!-- Floating Checkout Logo -->
+    <a href="Cart.html" class="floating-checkout" id="floating-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="floating-cart-count" class="badge">0</span>
+    </a>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="Home.html" class="logo">
+                <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+            </a>
+            <button id="menu-toggle" class="menu-toggle">☰</button>
+            <ul id="menu" class="nav-links hidden">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="About.html">About</a></li>
+                <li><a href="books.html" class="active">Books</a></li>
+                <li><a href="Login.html">Login</a></li>
+                <li>
+                    <a href="Cart.html" class="cart-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span id="cart-count" class="badge">0</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero"
+        style="height: 40vh; background: linear-gradient(rgba(30, 64, 175, 0.8), rgba(30, 64, 175, 0.8)), url('Images/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_2.jpg'); background-size: cover; background-position: center;">
+        <div class="hero-content">
+            <h2 class="reveal reveal-up">Our Book Collection</h2>
+            <p class="reveal reveal-up">Quality academic and motivational books for every student.</p>
+        </div>
+    </header>
+
+    <!-- Spotlight Carousel Section -->
+    <section class="spotlight-section">
+        <div class="container">
+            <h2 class="section-title reveal reveal-up">Featured Spotlight</h2>
+            <div class="spotlight-carousel">
+                <!-- Slide 1 -->
+                <div class="carousel-item active">
+                    <img src="Images/The intelligent investor.png" alt="The Intelligent Investor" class="carousel-img">
+                    <div class="carousel-content">
+                        <h2>The Intelligent Investor</h2>
+                        <p class="author-name">By Benjamin Graham</p>
+                        <p class="book-desc">A widely acclaimed book on value investing. Benjamin Graham's philosophy
+                            has taught and inspired people worldwide for decades. This classic text is essential for
+                            anyone looking to understand the core principles of the stock market.</p>
+                        <p class="book-price">₦8,000</p>
+                        <button class="btn btn-primary add-to-cart" data-id="11" data-title="The Intelligent Investor"
+                            data-price="8000" data-image="Images/The intelligent investor.png">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item">
+                    <img src="Images/48 laws of power.jpg" alt="48 Laws of Power" class="carousel-img">
+                    <div class="carousel-content">
+                        <h2>48 Laws of Power</h2>
+                        <p class="author-name">By Robert Greene</p>
+                        <p class="book-desc">A comprehensive guide to the laws of power, drawing on 3,000 years of
+                            history. Robert Greene analyzes the lives of historical figures to distill the essence of
+                            power and how to navigate the complex social dynamics of the modern world.</p>
+                        <p class="book-price">₦5,500</p>
+                        <button class="btn btn-primary add-to-cart" data-id="1" data-title="48 Laws of Power"
+                            data-price="5500" data-image="Images/48 laws of power.jpg">Add to Cart</button>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item">
+                    <img src="Images/Deep work Cover.jpg" alt="Deep Work" class="carousel-img">
+                    <div class="carousel-content">
+                        <h2>Deep Work</h2>
+                        <p class="author-name">By Cal Newport</p>
+                        <p class="book-desc">Cal Newport argues that the ability to focus without distraction is
+                            becoming increasingly rare and valuable in today's world. This book provides actionable
+                            strategies to cultivate deep focus and achieve peak productivity.</p>
+                        <p class="book-price">₦4,200</p>
+                        <button class="btn btn-primary add-to-cart" data-id="3" data-title="Deep Work" data-price="4200"
+                            data-image="Images/Deep work Cover.jpg">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container animated-bg theme-intellectual-growth"
+        style="padding-top: 2rem; padding-bottom: 2rem; border-radius: 20px; margin-top: 2rem; margin-bottom: 2rem;">
+        <div class="books-grid">
+            <!-- Book 1 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/48 laws of power.jpg" alt="48 Laws of Power" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">48 Laws of Power</h3>
+                    <p class="author-name">Robert Greene</p>
+                    <p class="book-desc">A guide to the laws of power, analyzing historical figures and social dynamics.
+                    </p>
+                    <p class="book-price">₦5,500</p>
+                    <button class="btn btn-primary add-to-cart" data-id="1" data-title="48 Laws of Power"
+                        data-price="5500" data-image="Images/48 laws of power.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 2 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/As a man thinketh.jpg" alt="As a Man Thinketh" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">As a Man Thinketh</h3>
+                    <p class="author-name">James Allen</p>
+                    <p class="book-desc">A classic masterpiece on the power of thought and its impact on character and
+                        life.</p>
+                    <p class="book-price">₦3,500</p>
+                    <button class="btn btn-primary add-to-cart" data-id="2" data-title="As a Man Thinketh"
+                        data-price="3500" data-image="Images/As a man thinketh.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 3 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/Deep work Cover.jpg" alt="Deep Work" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Deep Work</h3>
+                    <p class="author-name">Cal Newport</p>
+                    <p class="book-desc">Rules for focused success in a distracted world, focusing on cognitive demand.
+                    </p>
+                    <p class="book-price">₦4,200</p>
+                    <button class="btn btn-primary add-to-cart" data-id="3" data-title="Deep Work" data-price="4200"
+                        data-image="Images/Deep work Cover.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 4 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/How to sell to Nigerians cover page.jpg" alt="How to Sell to Nigerians"
+                    class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">How to Sell to Nigerians</h3>
+                    <p class="author-name">Akin Alabi</p>
+                    <p class="book-desc">A practical guide to the unique psychology of the Nigerian consumer market.</p>
+                    <p class="book-price">₦4,500</p>
+                    <button class="btn btn-primary add-to-cart" data-id="4" data-title="How to Sell to Nigerians"
+                        data-price="4500" data-image="Images/How to sell to Nigerians cover page.jpg">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 5 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/How to win friends and influence people.jpg" alt="How to Win Friends"
+                    class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">How to Win Friends and Influence People</h3>
+                    <p class="author-name">Dale Carnegie</p>
+                    <p class="book-desc">The timeless bestseller on social skills and effective communication.</p>
+                    <p class="book-price">₦4,800</p>
+                    <button class="btn btn-primary add-to-cart" data-id="5" data-title="How to Win Friends"
+                        data-price="4800" data-image="Images/How to win friends and influence people.jpg">Add to
+                        Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 6 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/Money wont make you rich.jpg" alt="Money Won't Make You Rich" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Money Won't Make You Rich</h3>
+                    <p class="author-name">Sunday Adelaja</p>
+                    <p class="book-desc">Insights on wealth creation and the true nature of financial success.</p>
+                    <p class="book-price">₦5,000</p>
+                    <button class="btn btn-primary add-to-cart" data-id="6" data-title="Money Won't Make You Rich"
+                        data-price="5000" data-image="Images/Money wont make you rich.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 7 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/Psychology of money.jpg" alt="Psychology of Money" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Psychology of Money</h3>
+                    <p class="author-name">Morgan Housel</p>
+                    <p class="book-desc">Exploring the strange ways people think about wealth, greed, and happiness.</p>
+                    <p class="book-price">₦5,200</p>
+                    <button class="btn btn-primary add-to-cart" data-id="7" data-title="Psychology of Money"
+                        data-price="5200" data-image="Images/Psychology of money.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 8 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/Start with why.jpg" alt="Start with Why" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Start with Why</h3>
+                    <p class="author-name">Simon Sinek</p>
+                    <p class="book-desc">How great leaders inspire everyone to take action by starting with their core
+                        'why'.</p>
+                    <p class="book-price">₦4,600</p>
+                    <button class="btn btn-primary add-to-cart" data-id="8" data-title="Start with Why"
+                        data-price="4600" data-image="Images/Start with why.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 9 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/The art of winning.jpg" alt="The Art of Winning" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">The Art of Winning</h3>
+                    <p class="author-name">John Doe</p> <!-- Author name assumed -->
+                    <p class="book-desc">A practical guide to winning in business and life through mindset and strategy.
+                    </p>
+                    <p class="book-price">₦3,800</p>
+                    <button class="btn btn-primary add-to-cart" data-id="9" data-title="The Art of Winning"
+                        data-price="3800" data-image="Images/The art of winning.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 10 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/The innovator Dilemma.png" alt="The Innovator's Dilemma" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">The Innovator's Dilemma</h3>
+                    <p class="author-name">Clayton Christensen</p>
+                    <p class="book-desc">Why great companies can fail even when they do everything right in the face of
+                        disruptive innovation.</p>
+                    <p class="book-price">₦6,500</p>
+                    <button class="btn btn-primary add-to-cart" data-id="10" data-title="The Innovator's Dilemma"
+                        data-price="6500" data-image="Images/The innovator Dilemma.png">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 11 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/The intelligent investor.png" alt="The Intelligent Investor" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">The Intelligent Investor</h3>
+                    <p class="author-name">Benjamin Graham</p>
+                    <p class="book-desc">The definitive book on value investing and long-term financial freedom.</p>
+                    <p class="book-price">₦8,000</p>
+                    <button class="btn btn-primary add-to-cart" data-id="11" data-title="The Intelligent Investor"
+                        data-price="8000" data-image="Images/The intelligent investor.png">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 12 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/The leadership Secrets.jpg" alt="Leadership Secrets" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Leadership Secrets</h3>
+                    <p class="author-name">Assumed Author</p>
+                    <p class="book-desc">Unlocking the essential traits and strategies of world-class leaders.</p>
+                    <p class="book-price">₦4,300</p>
+                    <button class="btn btn-primary add-to-cart" data-id="12" data-title="Leadership Secrets"
+                        data-price="4300" data-image="Images/The leadership Secrets.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 13 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/Think and grow rich.jpg" alt="Think and Grow Rich" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Think and Grow Rich</h3>
+                    <p class="author-name">Napoleon Hill</p>
+                    <p class="book-desc">The original landmark book on success and financial achievement through
+                        mindset.</p>
+                    <p class="book-price">₦4,000</p>
+                    <button class="btn btn-primary add-to-cart" data-id="13" data-title="Think and Grow Rich"
+                        data-price="4000" data-image="Images/Think and grow rich.jpg">Add to Cart</button>
+                </div>
+            </div>
+
+            <!-- Book 14 -->
+            <div class="book-card reveal reveal-up">
+                <img src="Images/abundance-679x1024.jpg" alt="Abundance" class="book-img" />
+                <div class="book-info">
+                    <h3 class="book-title">Abundance</h3>
+                    <p class="author-name">Peter Diamandis</p>
+                    <p class="book-desc">How exponential technologies are solving humanity's biggest problems.</p>
+                    <p class="book-price">₦5,800</p>
+                    <button class="btn btn-primary add-to-cart" data-id="14" data-title="Abundance" data-price="5800"
+                        data-image="Images/abundance-679x1024.jpg">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 <span class="logo-text">IMPULSAR</span> Bookstore. All Rights
+                Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Toggle mobile menu
+        const menuToggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("menu");
+        if (menuToggle && menu) {
+            menuToggle.addEventListener("click", () => {
+                menu.classList.toggle("hidden");
+                menu.classList.toggle("show");
+            });
+        }
+
+        // Spotlight Carousel Logic
+        const carouselItems = document.querySelectorAll('.carousel-item');
+        let currentItem = 0;
+
+        function nextItem() {
+            carouselItems[currentItem].classList.remove('active');
+            currentItem = (currentItem + 1) % carouselItems.length;
+            carouselItems[currentItem].classList.add('active');
+        }
+
+        setInterval(nextItem, 5000);
+
+        // Scroll Reveal Logic
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Add to cart functionality
+        document.querySelectorAll(".add-to-cart").forEach(button => {
+            button.addEventListener("click", () => {
+                if (!Auth.isLoggedIn()) {
+                    alert("Please login to add items to your cart.");
+                    window.location.href = "Login.html";
+                    return;
+                }
+
+                const book = {
+                    id: button.dataset.id,
+                    title: button.dataset.title,
+                    price: parseInt(button.dataset.price),
+                    image: button.dataset.image
+                };
+                Cart.addToCart(book);
+                updateFloatingBadge();
+            });
+        });
+
+        function updateFloatingBadge() {
+            const cartItems = Cart.getItems();
+            const totalItems = cartItems.reduce((sum, item) => sum + (item.quantity || 1), 0);
+            const badge = document.getElementById("floating-cart-count");
+            if (badge) {
+                badge.textContent = totalItems;
+                badge.style.display = totalItems > 0 ? "inline-block" : "none";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", updateFloatingBadge);
+
+        // Sidebar Logic
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+        const closeSidebar = document.getElementById('close-sidebar');
+
+        function toggleSidebar() {
+            if (sidebar) sidebar.classList.toggle('active');
+            if (sidebarOverlay) sidebarOverlay.classList.toggle('active');
+        }
+
+        if (sidebarToggle) sidebarToggle.addEventListener('click', toggleSidebar);
+        if (closeSidebar) closeSidebar.addEventListener('click', toggleSidebar);
+        if (sidebarOverlay) sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        // Request Book Modal Logic
+        const requestBtn = document.getElementById('request-book-btn');
+        const requestModal = document.getElementById('request-modal');
+        const closeModal = document.getElementById('close-modal');
+        const requestForm = document.getElementById('request-form');
+
+        if (requestBtn) {
+            requestBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleSidebar();
+                if (requestModal) requestModal.classList.add('active');
+            });
+        }
+
+        if (closeModal) {
+            closeModal.addEventListener('click', () => {
+                if (requestModal) requestModal.classList.remove('active');
+            });
+        }
+
+        // Close modal on outside click
+        window.addEventListener('click', (e) => {
+            if (e.target === requestModal) {
+                requestModal.classList.remove('active');
+            }
+        });
+
+        if (requestForm) {
+            requestForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const request = {
+                    title: document.getElementById('req-book-title').value,
+                    author: document.getElementById('req-author').value,
+                    email: document.getElementById('req-email').value
+                };
+
+                const result = Auth.saveBookRequest(request);
+
+                // Show success message and redirect
+                const requestForm = document.getElementById('request-form');
+                const successMsg = document.getElementById('request-success-msg');
+                const modalTitle = document.querySelector('#request-modal h2');
+                const modalText = document.querySelector('#request-modal p');
+
+                if (requestForm && successMsg) {
+                    requestForm.style.display = 'none';
+                    if (modalTitle) modalTitle.style.display = 'none';
+                    if (modalText) modalText.style.display = 'none';
+                    successMsg.style.display = 'block';
+
+                    setTimeout(() => {
+                        window.location.href = 'Home.html';
+                    }, 3000);
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

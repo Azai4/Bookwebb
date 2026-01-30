@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPULSAR Bookstore - My Cart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+        url('Images/students_in_bookstore.png');
+      background-size: cover;
+      background-attachment: fixed;
+      background-position: center;
+      min-height: 100vh;
+    }
+
+    .cart-container {
+      padding: 6rem 0;
+      color: white;
+    }
+
+    .cart-grid {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .cart-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 1.5rem;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      color: white;
+      transition: transform 0.3s ease;
+    }
+
+    .cart-item:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .cart-item img {
+      width: 100px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .cart-item-details {
+      flex-grow: 1;
+    }
+
+    .cart-item-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .cart-item-price {
+      color: #fbbf24;
+      /* Golden yellow for visibility */
+      font-weight: 700;
+      font-size: 1.2rem;
+    }
+
+    .remove-btn {
+      background: #fee2e2;
+      color: #ef4444;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .remove-btn:hover {
+      background: #fecaca;
+    }
+
+    .cart-summary {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      padding: 2.5rem;
+      border-radius: 20px;
+      margin-top: 3rem;
+      text-align: right;
+      color: white;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .total-amount {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 0;
+    }
+
+    /* Quantity Controls */
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .qty-btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: white;
+      transition: all 0.2s ease;
+    }
+
+    .qty-btn:hover {
+      background: var(--secondary-color);
+      border-color: var(--secondary-color);
+    }
+
+    /* Toast Notification */
+    .cart-toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: var(--primary-color);
+      color: white;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.4s ease;
+      z-index: 1000;
+    }
+
+    .cart-toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="Home.html" class="logo">
+        <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+      </a>
+      <button id="menu-toggle" class="menu-toggle">☰</button>
+      <ul id="menu" class="nav-links hidden">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="Login.html">Login</a></li>
+        <li>
+          <a href="Cart.html" class="cart-icon active">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="badge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container cart-container animated-bg theme-modern-focus"
+    style="padding: 4rem; border-radius: 25px; margin-top: 2rem; margin-bottom: 2rem;">
+    <h2 style="margin-bottom: 2rem; color: var(--primary-color);">Your Shopping Cart</h2>
+
+    <div id="cart-items" class="cart-grid">
+      <!-- JS will populate items here -->
+    </div>
+
+    <div id="cart-footer" class="cart-summary hidden">
+      <div class="total-amount">Total: <span id="cart-total">₦0</span></div>
+      <button id="place-order-btn" class="btn btn-primary">Place Order</button>
+    </div>
+
+    <div id="empty-cart-msg" class="empty-cart hidden">
+      <i class="fas fa-shopping-basket" style="font-size: 4rem; color: #d1d5db; margin-bottom: 1.5rem;"></i>
+      <h3>Your cart is empty</h3>
+      <p style="margin: 1rem 0 2rem; color: var(--text-light);">Looking for something to read?</p>
+      <a href="books.html" class="btn btn-primary">Browse Books</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 <span class="logo-text">IMPULSAR</span> Bookstore. All Rights Reserved.
+      </p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Toggle mobile menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+    if (menuToggle && menu) {
+      menuToggle.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+        menu.classList.toggle("show");
+      });
+    }
+
+    function renderCart() {
+      const cartItems = Cart.getItems();
+      const container = document.getElementById("cart-items");
+      const footer = document.getElementById("cart-footer");
+      const emptyMsg = document.getElementById("empty-cart-msg");
+      const totalEl = document.getElementById("cart-total");
+
+      if (cartItems.length === 0) {
+        container.innerHTML = "";
+        footer.classList.add("hidden");
+        emptyMsg.classList.remove("hidden");
+        return;
+      }
+
+      emptyMsg.classList.add("hidden");
+      footer.classList.remove("hidden");
+      container.innerHTML = "";
+
+      cartItems.forEach((item, index) => {
+        const itemEl = document.createElement("div");
+        itemEl.className = "cart-item";
+        itemEl.innerHTML = `
+            <img src="${item.image}" alt="${item.title}">
+            <div class="cart-item-details">
+              <div class="cart-item-title">${item.title}</div>
+              <div class="cart-item-price">₦${item.price.toLocaleString()}</div>
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="handleQty(${index}, -1)">-</button>
+                <span>${item.quantity || 1}</span>
+                <button class="qty-btn" onclick="handleQty(${index}, 1)">+</button>
+              </div>
+            </div>
+            <button class="remove-btn" onclick="handleRemove(${index})">
+              <i class="fas fa-trash"></i>
+            </button>
+          `;
+        container.appendChild(itemEl);
+      });
+
+      totalEl.textContent = `₦${Cart.getTotal().toLocaleString()}`;
+    }
+
+    window.handleQty = (index, delta) => {
+      Cart.updateQuantity(index, delta);
+      renderCart();
+    };
+
+    window.handleRemove = (index) => {
+      Cart.removeFromCart(index);
+      renderCart();
+    };
+
+    document.getElementById("place-order-btn").addEventListener("click", () => {
+      if (!Auth.isLoggedIn()) {
+        alert("Please login to place your order.");
+        window.location.href = "Login.html";
+        return;
+      }
+
+      const cartItems = Cart.getItems();
+      if (cartItems.length === 0) {
+        alert("Your cart is empty!");
+        return;
+      }
+
+      // Simulating order processing and formatting WhatsApp message
+      const btn = document.getElementById("place-order-btn");
+      btn.textContent = "Redirecting to WhatsApp...";
+      btn.disabled = true;
+
+      const user = JSON.parse(localStorage.getItem("currentUser")) || { name: "Guest" };
+
+      let message = `🛒 *NEW ORDER FROM IMPULSAR BOOKSTORE*\n\n`;
+      message += `*Customer:* ${user.name}\n`;
+      message += `*Date:* ${new Date().toLocaleDateString()}\n\n`;
+      message += `*Items:*\n`;
+
+      cartItems.forEach((item, index) => {
+        message += `• ${item.title} (x${item.quantity || 1}) - ₦${(item.price * (item.quantity || 1)).toLocaleString()}\n`;
+      });
+
+      message += `\n*TOTAL AMOUNT:* ₦${Cart.getTotal().toLocaleString()}\n\n`;
+      message += `Please confirm my order. Thank you!`;
+
+      const phoneNumber = "2347012077273";
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+      setTimeout(() => {
+        Cart.clearCart();
+        window.location.href = whatsappUrl;
+      }, 1500);
+    });
+
+    // Initial render
+    document.addEventListener("DOMContentLoaded", renderCart);
+  </script>
+</body>
+
+</html>

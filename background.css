@@ -1,0 +1,20 @@
+/* Full-page background image */
+body {
+  background-image: url("Images/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_1.jpg"); /* ← Replace with your image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  /* Light overlay for readability */
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35); /* soft dark overlay */
+  backdrop-filter: blur(2px);
+  z-index: -1;
+}

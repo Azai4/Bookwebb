@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IMPULSAR Bookstore - Welcome</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="Home.html" class="logo">
+                <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+            </a>
+
+            <!-- Navigation Links (Desktop) -->
+            <ul id="menu" class="nav-links hidden-mobile">
+                <li><a href="Home.html" class="active">Home</a></li>
+                <li><a href="About.html">About Us</a></li>
+                <li><a href="books.html">Books</a></li>
+                <li><a href="Login.html">Login</a></li>
+                <li><a href="#contact">Contact Us</a></li>
+            </ul>
+
+            <!-- Menu Toggle Button (Requested) -->
+            <button id="menu-toggle-btn" class="btn btn-primary"
+                style="padding: 0.5rem 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-bars"></i> Menu
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="mobile-menu-overlay">
+        <div id="close-menu-btn" class="close-menu">&times;</div>
+        <a href="Home.html">Home</a>
+        <a href="About.html">About Us</a>
+        <a href="books.html">Books</a>
+        <a href="Login.html">Login</a>
+        <a href="#contact">Contact Us</a>
+    </div>
+
+    <!-- Hero Section with Slideshow -->
+    <header class="hero">
+        <div class="hero-slideshow">
+            <div class="slide active"
+                style="background-image: url('Images/Leonardo_Kino_XL_A_bright_modern_classroom_filled_with_natural_0.jpg');">
+            </div>
+            <div class="slide"
+                style="background-image: url('Images/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_3.jpg');">
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="welcome-header">Welcome to <span class="logo-text">IMPULSAR</span></h1>
+            <p class="welcome-subtext">Transforming your minds, one book at a time. Discover your next academic
+                companion.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <a href="Login.html" class="btn">Shop Now</a>
+                <button id="hero-menu-btn" class="btn"
+                    style="background: rgba(255,255,255,0.2); border: 2px solid white; color: white;">Explore
+                    More</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- The Culture of IMPULSAR -->
+    <section class="info-section animated-bg theme-classic-library">
+        <div class="container">
+            <h2 class="section-title">The Culture of <span class="logo-text">IMPULSAR</span></h2>
+            <p class="section-subtitle">At <strong>IMPULSAR</strong>, we don't just sell books; we cultivate a community
+                of growth and
+                lifelong learners.</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Community First</h3>
+                    <p>We believe learning is better together. Our culture is built on sharing knowledge and supporting
+                        each other's academic journey.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Continuous Growth</h3>
+                    <p>We provide the resources for students to evolve, not just academically but personally and
+                        motivationally.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-hand-holding-heart"></i>
+                    <h3>Accessibility</h3>
+                    <p>Quality knowledge shouldn't be expensive. We strive to make the best books available at prices
+                        students can afford.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why to Choose Us -->
+    <section class="info-section alt animated-bg theme-classic-library" style="animation-direction: reverse;">
+        <div class="container">
+            <h2 class="section-title">Why to Choose Us</h2>
+            <p class="section-subtitle">See why thousands of students trust <strong>IMPULSAR</strong> for their academic
+                and motivational
+                needs.</p>
+
+            <div class="info-grid">
+                <div class="info-card">
+                    <i class="fas fa-star"></i>
+                    <h3>Curated Premium Books</h3>
+                    <p>Every book in our store is handpicked to ensure it adds real value to your life and studies.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fas fa-wallet"></i>
+                    <h3>Student-Friendly Pricing</h3>
+                    <p>Our prices range from ₦3,500 to ₦8,000, ensuring high-quality resources remain within reach.</p>
+                </div>
+                <div class="info-card">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>Direct WhatsApp Support</h3>
+                    <p>Our ordering system leads directly to our WhatsApp for a personalized and smooth shopping
+                        experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Testimonials -->
+    <section class="testimonials animated-bg theme-classic-library">
+        <div class="container">
+            <h2 class="section-title reveal reveal-up">Student Success Stories</h2>
+            <div class="info-grid">
+                <div class="info-card reveal reveal-up">
+                    <p>"<strong>IMPULSAR</strong> transformed my study habits. The books are affordable and high
+                        quality!"</p>
+                    <h4 style="margin-top: 1rem; color: var(--primary-color);">- David O.</h4>
+                </div>
+                <div class="info-card reveal reveal-up" style="animation-delay: 0.2s;">
+                    <p>"The WhatsApp support is incredible. I got my books delivered without any stress."</p>
+                    <h4 style="margin-top: 1rem; color: var(--primary-color);">- Sarah A.</h4>
+                </div>
+                <div class="info-card reveal reveal-up" style="animation-delay: 0.4s;">
+                    <p>"Finally a store that understands what <strong>IMPULSAR</strong> stands for. Highly recommended!"
+                    </p>
+                    <h4 style="margin-top: 1rem; color: var(--primary-color);">- James K.</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="info-section alt animated-bg theme-classic-library">
+        <div class="container">
+            <h2 class="section-title reveal reveal-up">Contact Us</h2>
+            <p class="section-subtitle reveal reveal-up">Have questions or need assistance? Reach out to us directly.
+            </p>
+
+            <div class="info-grid">
+                <div class="info-card reveal reveal-up" style="text-align: center;">
+                    <i class="fab fa-whatsapp"></i>
+                    <h3>WhatsApp</h3>
+                    <p>07042218098</p>
+                    <a href="https://wa.me/2347042218098" class="btn btn-primary" style="margin-top: 1rem;">Chat Now</a>
+                </div>
+                <div class="info-card reveal reveal-up" style="text-align: center; animation-delay: 0.2s;">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Email</h3>
+                    <p>impulsar.ng@gmail.com</p>
+                </div>
+                <div class="info-card reveal reveal-up" style="text-align: center; animation-delay: 0.4s;">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Location</h3>
+                    <p>Nigeria - Academic Hub</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter reveal reveal-scale">
+        <div class="container">
+            <h2>Join the <span class="logo-text">IMPULSAR</span> Community</h2>
+            <p>Get tips on reading habits and notifications for new book arrivals.</p>
+            <form id="newsletter-form" class="newsletter-form">
+                <input type="email" id="newsletter-email" placeholder="Enter your email address" required>
+                <button type="submit" class="btn"
+                    style="background: white; color: var(--primary-color);">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 <span class="logo-text">IMPULSAR</span> Bookstore. All Rights
+                Reserved.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="cart.js"></script>
+    <script>
+        // Sticky Navbar Scroll Logic
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Scroll Reveal Logic
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Newsletter Persistence
+        const newsletterForm = document.getElementById('newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('newsletter-email').value;
+                const result = Auth.saveNewsletter(email);
+                alert(result.message);
+                newsletterForm.reset();
+            });
+        }
+    </script>
+</body>
+
+</html>

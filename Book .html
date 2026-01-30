@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPULSAR Bookstore - Bookstore</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+  <style>
+    body {
+      position: relative;
+      min-height: 100vh;
+      z-index: 0;
+    }
+
+    body::before {
+      content: "";
+      background: url("c:/Users/USER/Downloads/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_2.jpg") no-repeat center center fixed;
+      background-size: cover;
+      opacity: 0.3;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+    }
+  </style>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md py-4">
+    <div class="container mx-auto flex justify-between items-center px-6">
+      <a href="Home.html" class="logo">
+        <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+      </a>
+      <ul class="flex space-x-6">
+        <li><a href="#home" class="hover:text-blue-700">Home</a></li>
+        <li><a href="#about" class="hover:text-blue-700">About</a></li>
+        <li><a href="#shop" class="hover:text-blue-700">Shop</a></li>
+        <li><a href="#contact" class="hover:text-blue-700">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="home" class="text-center py-20 bg-blue-700 text-white">
+    <h2 class="text-4xl font-bold mb-4">
+      Fuel Your Mind, Elevate Your Future
+    </h2>
+    <p class="text-lg mb-6">
+      Discover affordable academic and motivational books tailored for
+      students.
+    </p>
+    <a href="#shop" class="bg-white text-blue-700 px-6 py-3 rounded-full font-semibold hover:bg-gray-200">Shop Now</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-16 container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">About <span class="logo-text">IMPULSAR</span></h2>
+    <p class="max-w-2xl mx-auto text-gray-700">
+      IMPULSAR is a student-centered book brand that bridges affordability and
+      quality, ensuring every learner has access to the right resources to
+      succeed.
+    </p>
+  </section>
+
+  <!-- Shop Section -->
+  <section id="shop" class="py-16 bg-gray-100">
+    <div class="container mx-auto px-6">
+      <h2 class="text-3xl font-bold text-center mb-10">Our Books</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <img src="book1.jpg" alt="Book 1" class="w-full h-64 object-cover mb-4 rounded-md" />
+          <h3 class="text-xl font-semibold mb-2">Abundance</h3>
+          <p class="text-gray-600 mb-4">₦3,500</p>
+          <button class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 add-to-cart">
+            Add to Cart
+          </button>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <img src="book2.jpg" alt="Book 2" class="w-full h-64 object-cover mb-4 rounded-md" />
+          <h3 class="text-xl font-semibold mb-2">The of winning</h3>
+          <p class="text-gray-600 mb-4">₦2,800</p>
+          <button class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 add-to-cart">
+            Add to Cart
+          </button>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md">
+          <img src="" alt="Book 3" class="w-full h-64 object-cover mb-4 rounded-md" />
+          <h3 class="text-xl font-semibold mb-2">The leadership secrets</h3>
+          <p class="text-gray-600 mb-4">₦4,000</p>
+          <button class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 add-to-cart">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 container mx-auto px-6 text-center">
+    <h2 class="text-3xl font-bold mb-6">Contact Us</h2>
+    <p class="text-gray-700 mb-4">
+      Have questions or want to order in bulk? Let’s talk!
+    </p>
+    <form class="max-w-md mx-auto">
+      <input type="text" placeholder="Your Name" class="w-full p-3 mb-4 border rounded" />
+      <input type="email" placeholder="Your Email" class="w-full p-3 mb-4 border rounded" />
+      <textarea placeholder="Your Message" class="w-full p-3 mb-4 border rounded"></textarea>
+      <button type="submit" class="bg-blue-700 text-white px-6 py-3 rounded hover:bg-blue-800">
+        Send Message
+      </button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-blue-700 text-white text-center py-6">
+    <p>© 2025 <span class="logo-text">IMPULSAR</span> Bookstore. All Rights Reserved.
+    </p>
+  </footer>
+</body>

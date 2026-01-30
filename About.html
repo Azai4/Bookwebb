@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IMPULSAR Bookstore - About Us</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Righteous&display=swap" rel="stylesheet">
+  <style>
+    .about-container {
+      padding: 4rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-content h1 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 2rem;
+    }
+
+    .about-content h2 {
+      color: var(--primary-color);
+      margin: 2rem 0 1rem;
+    }
+
+    .about-content p {
+      margin-bottom: 1.5rem;
+      color: var(--text-light);
+    }
+
+    .why-box {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid var(--primary-color);
+    }
+
+    .why-box ul {
+      list-style: none;
+    }
+
+    .why-box li {
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .why-box li i {
+      color: var(--primary-color);
+      margin-top: 5px;
+    }
+
+    @media (max-width: 900px) {
+      .about-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="Home.html" class="logo">
+        <img src="Images/Main logo.jpg" alt="IMPULSAR" class="brand-logo">
+      </a>
+      <button id="menu-toggle" class="menu-toggle">☰</button>
+      <ul id="menu" class="nav-links hidden">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="About.html">About</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="Login.html">Login</a></li>
+        <li>
+          <a href="Cart.html" class="cart-icon active">
+            <i class="fas fa-shopping-cart"></i>
+            <span id="cart-count" class="badge">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container about-container reveal reveal-up animated-bg theme-vintage-parchment"
+    style="border-radius: 25px; padding: 4rem; margin-top: 2rem; margin-bottom: 2rem;">
+    <div class="about-slideshow floating">
+      <div class="slideshow-inner">
+        <img src="Images/Leonardo_Kino_XL_A_bright_modern_classroom_filled_with_natural_0.jpg" alt="About IMPULSAR 1"
+          class="about-slide active" />
+        <img src="Images/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_0.jpg" alt="About IMPULSAR 2"
+          class="about-slide" />
+        <img src="Images/Leonardo_Kino_XL_A_modern_cozy_bookstore_aesthetic_a_neatly_s_2.jpg" alt="About IMPULSAR 3"
+          class="about-slide" />
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h1>ABOUT <span class="logo-text">IMPULSAR</span></h1>
+
+      <p>
+        Growing up, I didn't understand the relevance of reading. I neglected it for so long until I read Ben Carson’s
+        <em>"You Have a Brain"</em> — a book that hit me like a wake-up call. His transformation made me believe that if
+        reading could change his destiny, it could rewrite mine too.
+      </p>
+
+      <p>
+        That moment sparked something fierce. And now, <span class="logo-text">IMPULSAR</span> exists to pass that spark
+        to creative professionals,
+        entrepreneurs, young minds, and anyone hungry to rise — one book at a time.
+      </p>
+
+      <h2>OUR MISSION</h2>
+      <p>
+        To propel creative professionals, industry leaders, entrepreneurs, curious minds, and young people from where
+        they are to where they want to be — one book at a time.
+      </p>
+
+      <h2>WHY <span class="logo-text">IMPULSAR</span>?</h2>
+      <div class="why-box">
+        <ul>
+          <li><i class="fas fa-check-circle"></i> We help you build a consistent reading habit that transforms your
+            life.</li>
+          <li><i class="fas fa-check-circle"></i> We give you access to affordable, high-value books and summaries.</li>
+          <li><i class="fas fa-check-circle"></i> We connect you with a community of thinkers and growth-driven readers.
+          </li>
+          <li><i class="fas fa-check-circle"></i> We believe knowledge is the ultimate glow-up — and we fuel it daily.
+          </li>
+          <li><i class="fas fa-check-circle"></i> We focus on practical growth, not empty motivation.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 <span class="logo-text">IMPULSAR</span> Bookstore. All Rights Reserved.
+      </p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="auth.js"></script>
+  <script src="cart.js"></script>
+  <script>
+    // Toggle mobile menu
+    const menuToggle = document.getElementById("menu-toggle");
+    const menu = document.getElementById("menu");
+    if (menuToggle && menu) {
+      menuToggle.addEventListener("click", () => {
+        menu.classList.toggle("hidden");
+        menu.classList.toggle("show");
+      });
+    }
+
+    // About Slideshow Logic
+    const slides = document.querySelectorAll('.about-slide');
+    let currentSlide = 0;
+    function nextSlide() {
+      slides[currentSlide].classList.remove('active');
+      currentSlide = (currentSlide + 1) % slides.length;
+      slides[currentSlide].classList.add('active');
+    }
+    setInterval(nextSlide, 4000);
+
+    // Scroll Reveal Logic
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
